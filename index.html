@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<script>window.__err="";window.addEventListener("error",e=>{window.__err+=(e.message||"")+" @"+(e.filename||"")+":"+(e.lineno||0)+" | ";});window.addEventListener("unhandledrejection",e=>{window.__err+="rej:"+(e.reason&&e.reason.message||e.reason)+" | ";});</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>YASSIN — intro</title>
+    <script type="module" crossorigin src="./assets/index-ByUPfJPi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B8WvlyIa.css">
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="gl"></canvas>
+
+      <!-- film grain + light rays + grade -->
+      <div id="rays"></div>
+      <!-- grain pass removed: it read as pixel speckle -->
+      <div id="vignette"></div>
+      <div id="floor"></div>
+      <div id="contact"></div>
+
+      <!-- black widescreen bars -->
+      <div class="bar" id="bar-top"></div>
+      <div class="bar" id="bar-bottom"></div>
+
+      <!-- comic sound words -->
+      <div id="words"></div>
+
+      <!-- gold melt flash -->
+      <div id="flash"></div>
+
+      <!-- end card: the quote and the buttons, directly under the job title -->
+      <div id="card">
+        <p id="quote"></p>
+        <p id="tagline"></p>
+        <div id="actions">
+          <button class="btn" id="btn-primary">VIEW WORK</button>
+          <button class="btn btn-ghost" id="btn-secondary">GET IN TOUCH</button>
+        </div>
+      </div>
+
+      <div id="otw">OPEN TO WORK</div>
+      <button id="skip">Skip intro</button>
+
+      <div id="loader">
+        <div class="loader-line"><span></span></div>
+        <p>loading</p>
+      </div>
+    </div>
+  </body>
+</html>
