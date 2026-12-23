@@ -94,11 +94,6 @@ button{font:inherit;cursor:pointer}
   font-size:.66rem;letter-spacing:.34em;font-weight:700;color:#fff}
 .title-wrap{position:absolute;z-index:2;left:50%;top:42%;transform:translate(-50%,-50%);
   display:flex;align-items:center;gap:.7vw;white-space:nowrap}
-.title-shine{position:absolute;inset:0;opacity:0;
-  background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.85) 50%,transparent 56%);
-  background-size:260% 100%;background-position:120% 0;
-  -webkit-mask-image:url("asset:assets/img/title-metal.webp");mask-image:url("asset:assets/img/title-metal.webp");
-  -webkit-mask-size:100% 100%;mask-size:100% 100%}
 .walker{position:absolute;z-index:3;left:0;bottom:5vh;height:70vh;opacity:0;will-change:transform}
 .walker img{height:100%;width:auto;display:block;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
 .hero-copy{position:absolute;z-index:2;left:4.5vw;top:14vh;opacity:0;pointer-events:none}
@@ -242,11 +237,6 @@ body.intro-done .intro-controls{opacity:0;pointer-events:none}
 .title-wrap{width:min(94vw,150vh);top:44%;perspective:1400px}
 .marvel-title{position:relative;width:100%;aspect-ratio:3200/880;transform-origin:50% 50%;
   filter:drop-shadow(0 2.2vh 3.2vh rgba(0,0,0,.5))}
-.mt-layer{position:absolute;inset:0;display:block}
-.mt-layer img{width:100%;height:100%;object-fit:contain;display:block}
-.mt-comic{opacity:0}
-.mt-metal{opacity:1}
-.title-shine{z-index:3;pointer-events:none}
 /* Tony: above-knees crop, hero of the frame, no glow */
 .walker{width:min(37vw,64vh);height:auto;aspect-ratio:1080/1382;bottom:-3vh;pointer-events:none}
 .walker img{position:absolute;inset:0;width:100%;height:100%;
@@ -260,14 +250,57 @@ body.intro-done .intro-controls{opacity:0;pointer-events:none}
 .role-metal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .rm-comic{opacity:0}
 @media (max-width:760px){
-  .title-wrap{width:96vw;top:40%}
+  .title-wrap{width:96vw;top:44%}
   .marvel-title{aspect-ratio:2200/1872}
-  .hero-copy{left:5vw;right:5vw;top:15vh;width:90vw}
-  .walker{width:78vw;bottom:-2vh}
-  .walker .walker-arms{width:124%;transform:translateX(-50%)}
+  .hero-copy{left:5vw;right:5vw;top:19vh;width:90vw}
+  .walker{width:84vw;aspect-ratio:1780/1176;bottom:0}
+  .walker .walker-arms{width:100%;height:100%;left:0;top:0;transform:none;object-fit:contain}
+  .walker .walker-walk{object-fit:contain;object-position:bottom center}
   .hero-sub{max-width:80vw}
-  .title-shine{-webkit-mask-image:url("asset:assets/img/title-metal-mobile.webp");mask-image:url("asset:assets/img/title-metal-mobile.webp")}
+  }
+
+/* ---------- Marvel box title rebuild (2026-12-23, Yassin: "مارفل بتعمل
+   كده!!!!"). One red box, giant white condensed letters, comic pages
+   flipping inside the letterforms, solidify clean white, PORTFOLIO small
+   beneath like STUDIOS. Replaces the framed metal lockup entirely. --- */
+.scene-title{background:radial-gradient(ellipse 120% 90% at 50% 45%,#3d0508 0%,#160102 70%)}
+.scene-title::after{background:radial-gradient(ellipse 95% 75% at 50% 42%,transparent 60%,rgba(0,0,0,.45) 100%)}
+.title-wrap{width:min(97vw,175vh);top:46%;perspective:none}
+.marvel-box{position:relative;width:100%;background:linear-gradient(180deg,#e0141e 0%,#c40f18 55%,#a50d15 100%);
+  padding:2.2vh 1.2vw 11vh;box-shadow:0 4vh 9vh rgba(0,0,0,.65);overflow:hidden}
+.mb-word{display:block;font-family:var(--font-display);font-weight:400;text-align:center;
+  font-size:min(29vw,52vh);line-height:.92;letter-spacing:-.01em;white-space:nowrap;
+  transform:scaleX(1.32) scaleY(1.12);transform-origin:50% 50%}
+.mb-page{position:absolute;left:1.2vw;right:1.2vw;top:2.2vh;color:transparent;
+  -webkit-background-clip:text;background-clip:text;
+  background-size:cover,cover,26px 26px,100% 100%;background-position:center,center,0 0,0 0;
+  filter:saturate(.92) contrast(1.12) brightness(1.06)}
+/* comic-page look: drawn panel art + ink panel gutters + halftone dots,
+   never a fire texture */
+.mb-page-1{background-image:linear-gradient(rgba(10,4,4,.55) 3px,transparent 3px),url("asset:assets/img/comic-eyes-wide.jpg"),radial-gradient(rgba(0,0,0,.28) 1.1px,transparent 1.6px),linear-gradient(#fff,#fff);
+  background-size:100% 33.4%,cover,7px 7px,100% 100%}
+.mb-page-2{background-image:linear-gradient(90deg,rgba(10,4,4,.55) 3px,transparent 3px),url("asset:assets/img/comic-headphones-wide.jpg"),radial-gradient(rgba(0,0,0,.28) 1.1px,transparent 1.6px),linear-gradient(#fff,#fff);
+  background-size:25% 100%,cover,7px 7px,100% 100%;background-position:0 0,62% 40%,0 0,0 0}
+.mb-page-3{background-image:linear-gradient(rgba(10,4,4,.55) 3px,transparent 3px),url("asset:assets/img/comic-coffee-wide.jpg"),radial-gradient(rgba(0,0,0,.28) 1.1px,transparent 1.6px),linear-gradient(#fff,#fff);
+  background-size:100% 50%,cover,7px 7px,100% 100%;background-position:0 0,55% 45%,0 0,0 0}
+.mb-page-4{background-image:linear-gradient(90deg,rgba(10,4,4,.55) 3px,transparent 3px),url("asset:assets/img/comic-eyes-wide.jpg"),radial-gradient(rgba(0,0,0,.28) 1.1px,transparent 1.6px),linear-gradient(#fff,#fff);
+  background-size:33.4% 100%,cover,7px 7px,100% 100%;background-position:0 0,30% 35%,0 0,0 0}
+.mb-solid{position:relative;color:#fff;opacity:0}
+.mb-flip-edge{position:absolute;left:0;right:0;top:0;height:5px;opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));
+  box-shadow:0 6px 18px rgba(255,255,255,.55)}
+.mb-sub{position:absolute;left:0;right:0;bottom:2vh;text-align:center;color:#fff;opacity:0;
+  font-family:var(--font-display);font-size:min(3.4vw,6vh);letter-spacing:.62em;text-indent:.62em;line-height:1}
+@media (max-width:760px){
+  .title-wrap{width:97vw;top:46%}
+  .marvel-box{padding:2vh 1vw 6.5vh}
+  .mb-word{font-size:27vw}
+  .mb-page{left:1vw;right:1vw;top:2vh}
+  .mb-sub{font-size:4.6vw;letter-spacing:.5em;text-indent:.5em;bottom:1.8vh}
 }
+/* hero red floods in behind the box as Tony walks (no hard cut) */
+.scene-title::before{content:"";position:absolute;inset:0;background:var(--red);
+  opacity:var(--hero-red,0);pointer-events:none}
 
 </style>
 <style>
@@ -538,17 +571,22 @@ body.chrome-on .scroll-rail{opacity:1}
       <!-- 3-5. TITLE -> WALK -> HERO (video 7-15.7s) -->
       <div class="scene scene-title" id="sceneTitle">
         <p class="open-to-work" id="openToWork">OPEN TO WORK</p>
-        <!-- Marvel Studios intro language: comic pages flip inside the
-             giant letterforms, then the letters solidify into beveled
-             metallic silver (real extruded 3D render, marvel-title-*.py).
-             Anton = closest free match to the Marvel wordmark font. -->
+        <!-- Marvel Studios intro, rebuilt 2026-12-23 after Yassin rejected
+             the framed-metal lockup ("مارفل بتعمل كده!!!!"): ONE red box
+             nearly filling the frame, giant white condensed letters,
+             comic pages flipping fast INSIDE the letterforms, camera
+             pushing in, then the letters solidify clean white on red and
+             PORTFOLIO appears small beneath, like STUDIOS. No side-by-side
+             word, no double frame, no rotateX squash. -->
         <div class="title-wrap" id="titleWrap">
-          <div class="marvel-title" id="marvelTitle" role="img" aria-label="YASSIN PORTFOLIO">
-            <picture class="mt-layer mt-comic" id="mtComic1"><source media="(max-width:760px)" srcset="asset:assets/img/title-comic-mobile-1.webp"><img src="asset:assets/img/title-comic-1.webp" alt=""></picture>
-            <picture class="mt-layer mt-comic" id="mtComic2"><source media="(max-width:760px)" srcset="asset:assets/img/title-comic-mobile-2.webp"><img src="asset:assets/img/title-comic-2.webp" alt=""></picture>
-            <picture class="mt-layer mt-comic" id="mtComic3"><source media="(max-width:760px)" srcset="asset:assets/img/title-comic-mobile-3.webp"><img src="asset:assets/img/title-comic-3.webp" alt=""></picture>
-            <picture class="mt-layer mt-metal" id="mtMetal"><source media="(max-width:760px)" srcset="asset:assets/img/title-metal-mobile.webp"><img src="asset:assets/img/title-metal.webp" alt=""></picture>
-            <span class="title-shine" aria-hidden="true"></span>
+          <div class="marvel-box" id="marvelBox" role="img" aria-label="YASSIN PORTFOLIO">
+            <span class="mb-word mb-page mb-page-1" aria-hidden="true">YASSIN</span>
+            <span class="mb-word mb-page mb-page-2" aria-hidden="true">YASSIN</span>
+            <span class="mb-word mb-page mb-page-3" aria-hidden="true">YASSIN</span>
+            <span class="mb-word mb-page mb-page-4" aria-hidden="true">YASSIN</span>
+            <span class="mb-word mb-solid" id="mbSolid" aria-hidden="true">YASSIN</span>
+            <span class="mb-flip-edge" id="mbFlipEdge" aria-hidden="true"></span>
+            <span class="mb-sub" id="mbSub" aria-hidden="true">PORTFOLIO</span>
           </div>
           <h1 class="sr-only">YASSIN PORTFOLIO</h1>
         </div>
@@ -870,51 +908,62 @@ body.chrome-on .scroll-rail{opacity:1}
     .to("#sceneCorridor", { opacity: 0, duration: 0.5 }, 13.15)
     .set("#sceneCorridor", { visibility: "hidden" }, 13.7);
 
-  /* 3 — title (7.4-11s): Marvel Studios intro language. Giant
-        letterforms arrive filled with flipping comic pages, then
-        solidify into beveled metallic silver with a light sweep.
-        Layers are real extruded-3D renders (marvel-title-*.py);
-        comic art is composited inside the letter faces. */
+  /* 3 — title: the actual Marvel Studios intro logic, rebuilt after
+        Yassin rejected the framed metal lockup. ONE red box nearly
+        filling the frame; giant white condensed letters with comic
+        PAGES flipping fast inside the letterforms (page-edge wipe,
+        never a rotateX squash); camera pushes in as letters grow;
+        letters solidify clean white on red; PORTFOLIO appears small
+        beneath like STUDIOS. */
   var mobile = function () { return window.innerWidth < 760; };
-  function flip(at, fromSel, toSel, boxSel) {
-    tl.to(boxSel, { rotateX: 82, duration: 0.3, ease: "power2.in" }, at)
-      .set(fromSel, { opacity: 0 }, at + 0.3)
-      .set(toSel, { opacity: 1 }, at + 0.3)
-      .fromTo(boxSel, { rotateX: -82 },
-        { rotateX: 0, duration: 0.38, ease: "power2.out" }, at + 0.3);
-  }
+  var pages = [".mb-page-1", ".mb-page-2", ".mb-page-3", ".mb-page-4",
+               ".mb-page-1", ".mb-page-3", ".mb-page-2", ".mb-page-4"];
   tl.set("#sceneTitle", { visibility: "visible" }, 13.2)
     .fromTo("#sceneTitle", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 13.2)
-    .set("#mtMetal", { opacity: 0 }, 13.2)
-    .set("#mtComic1", { opacity: 1 }, 13.2)
+    .set(".mb-page", { opacity: 0, clipPath: "inset(0 0 0% 0)" }, 13.2)
+    .set(".mb-page-1", { opacity: 1 }, 13.2)
+    .set("#mbSolid", { opacity: 0 }, 13.2)
+    .set("#mbSub", { opacity: 0, letterSpacing: "1.1em" }, 13.2)
+    /* camera push-in: box starts oversized, letters cropped by frame
+       edges, and settles to nearly full frame — uniform scale only */
     .fromTo("#titleWrap",
-      { scale: 2.2, xPercent: -50, yPercent: -50, rotateX: 10, opacity: 0 },
-      { scale: 1, xPercent: -50, yPercent: -50, rotateX: 0, opacity: 1, duration: 1.5, ease: "power3.out" }, 13.2);
-  flip(14.05, "#mtComic1", "#mtComic2", "#marvelTitle");
-  flip(14.75, "#mtComic2", "#mtComic3", "#marvelTitle");
-  tl.to("#mtMetal", { opacity: 1, duration: 0.85, ease: "power1.inOut" }, 15.45)
-    .to("#mtComic3", { opacity: 0, duration: 0.85, ease: "power1.inOut" }, 15.45)
-.fromTo(".title-shine", { backgroundPosition: "120% 0", opacity: 1 },
-      { backgroundPosition: "-60% 0", duration: 0.9, ease: "power2.inOut" }, 15.95)
-    .to({}, { duration: 0.55 }, 16.35);
+      { scale: 1.45, xPercent: -50, yPercent: -50, opacity: 0 },
+      { scale: 1, xPercent: -50, yPercent: -50, opacity: 1, duration: 2.6, ease: "power2.out" }, 13.2);
+  /* fast page flips inside the letters: each new page wipes down over
+     the last with a bright page edge, like Marvel's flipping panels */
+  pages.forEach(function (sel, i) {
+    if (i === 0) return;
+    var at = 13.55 + i * 0.24;
+    tl.set(sel, { opacity: 1, clipPath: "inset(0 0 100% 0)" }, at)
+      .to(sel, { clipPath: "inset(0 0 0% 0)", duration: 0.22, ease: "power1.in" }, at)
+      .fromTo("#mbFlipEdge", { top: "4%", opacity: 0.9 },
+        { top: "86%", opacity: 0, duration: 0.22, ease: "power1.in" }, at);
+  });
+  /* solidify: clean white letters on red, pages fade under them */
+  tl.to("#mbSolid", { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 15.55)
+    .to(".mb-page", { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 15.55)
+    /* PORTFOLIO settles beneath like STUDIOS */
+    .to("#mbSub", { opacity: 1, letterSpacing: "0.62em", duration: 0.8, ease: "power2.out" }, 16.05)
+    .to({}, { duration: 0.5 }, 16.45);
 
   /* 4 — walk (11-13.4s): Tony crosses in front, above-knees framing,
         title shrinks to the top-left logo. No glow behind him. */
   var vw = function (n) { return window.innerWidth * n / 100; };
   tl.fromTo("#walker",
-      { x: function () { return mobile() ? -vw(85) : -vw(40); },
+      { x: function () { return mobile() ? -vw(90) : -vw(40); },
         y: 0, rotate: -1, opacity: 0 },
-      { x: function () { return mobile() ? -vw(18) : vw(8); },
+      { x: function () { return mobile() ? -vw(20) : vw(8); },
         opacity: 1, duration: 1.1, ease: "power1.out" }, 16.9)
     .to("#walker", {
-        x: function () { return mobile() ? vw(2) : vw(30); },
+        x: function () { return mobile() ? vw(0) : vw(30); },
         duration: 1.7, ease: "power1.inOut" }, 17.7)
     .to("#walker", { y: -14, duration: 0.26, yoyo: true, repeat: 7, ease: "sine.inOut" }, 17.0)
     .to("#walker", { rotate: 1.4, duration: 0.26, yoyo: true, repeat: 7, ease: "sine.inOut" }, 17.0)
+    .to("#sceneTitle", { "--hero-red": 1, duration: 1.6, ease: "power1.inOut" }, 17.6)
     .to("#titleWrap", {
-        scale: function () { return mobile() ? 0.3 : 0.2; },
-        x: function () { return mobile() ? -vw(30) : -vw(37.5); },
-        y: function () { return -(window.innerHeight * (mobile() ? 0.37 : 0.38)); },
+        scale: function () { return mobile() ? 0.3 : 0.17; },
+        x: function () { return mobile() ? -vw(31) : -vw(39); },
+        y: function () { return -(window.innerHeight * (mobile() ? 0.36 : 0.4)); },
         duration: 1.6, ease: "power2.inOut"
       }, 18.0);
 
@@ -925,7 +974,7 @@ body.chrome-on .scroll-rail{opacity:1}
     .fromTo("#heroCopy", { opacity: 0, x: -90, rotateY: 14 },
       { opacity: 1, x: 0, rotateY: 0, duration: 1.15, ease: "power3.out" }, 18.9)
     .to("#walker", {
-        x: function () { return mobile() ? vw(11) : vw(46.5); },
+        x: function () { return mobile() ? vw(8) : vw(46.5); },
         y: 0, rotate: 0, duration: 1.25, ease: "power2.out"
       }, 18.9)
     .to("#rmMetal", { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 19.75)
@@ -1176,33 +1225,25 @@ body.chrome-on .scroll-rail{opacity:1}
 })();
 
 </script>
-<script src="assets-js/01-monitor-scene.jpg.js"></script>
-<script src="assets-js/02-title-metal.webp.js"></script>
-<script src="assets-js/03-monitor-scene-mobile.jpg.js"></script>
-<script src="assets-js/04-title-metal-mobile.webp.js"></script>
-<script src="assets-js/05-comic-eyes-wide.jpg.js"></script>
-<script src="assets-js/06-comic-headphones-wide.jpg.js"></script>
-<script src="assets-js/07-comic-hands-wide.jpg.js"></script>
-<script src="assets-js/08-comic-coffee-wide.jpg.js"></script>
-<script src="assets-js/09-comic-cables-wide.jpg.js"></script>
-<script src="assets-js/10-comic-ship-wide.jpg.js"></script>
-<script src="assets-js/11-corridor-wide.jpg.js"></script>
-<script src="assets-js/12-title-comic-1.webp.js"></script>
-<script src="assets-js/13-title-comic-2.webp.js"></script>
-<script src="assets-js/14-title-comic-3.webp.js"></script>
-<script src="assets-js/15-tony-suit-crop.webp.js"></script>
-<script src="assets-js/16-tony-arms-crop.webp.js"></script>
+<script src="assets-js/01-comic-cables-mobile.jpg.js"></script>
+<script src="assets-js/02-comic-cables-wide.jpg.js"></script>
+<script src="assets-js/03-comic-coffee-mobile.jpg.js"></script>
+<script src="assets-js/04-comic-coffee-wide.jpg.js"></script>
+<script src="assets-js/05-comic-eyes-mobile.jpg.js"></script>
+<script src="assets-js/06-comic-eyes-wide.jpg.js"></script>
+<script src="assets-js/07-comic-hands-mobile.jpg.js"></script>
+<script src="assets-js/08-comic-hands-wide.jpg.js"></script>
+<script src="assets-js/09-comic-headphones-mobile.jpg.js"></script>
+<script src="assets-js/10-comic-headphones-wide.jpg.js"></script>
+<script src="assets-js/11-comic-ship-mobile.jpg.js"></script>
+<script src="assets-js/12-comic-ship-wide.jpg.js"></script>
+<script src="assets-js/13-corridor-mobile.jpg.js"></script>
+<script src="assets-js/14-corridor-wide.jpg.js"></script>
+<script src="assets-js/15-monitor-scene-mobile.jpg.js"></script>
+<script src="assets-js/16-monitor-scene.jpg.js"></script>
 <script src="assets-js/17-role-comic-1.webp.js"></script>
 <script src="assets-js/18-role-metal.webp.js"></script>
-<script src="assets-js/19-comic-eyes-mobile.jpg.js"></script>
-<script src="assets-js/20-comic-headphones-mobile.jpg.js"></script>
-<script src="assets-js/21-comic-hands-mobile.jpg.js"></script>
-<script src="assets-js/22-comic-coffee-mobile.jpg.js"></script>
-<script src="assets-js/23-comic-cables-mobile.jpg.js"></script>
-<script src="assets-js/24-comic-ship-mobile.jpg.js"></script>
-<script src="assets-js/25-corridor-mobile.jpg.js"></script>
-<script src="assets-js/26-title-comic-mobile-1.webp.js"></script>
-<script src="assets-js/27-title-comic-mobile-2.webp.js"></script>
-<script src="assets-js/28-title-comic-mobile-3.webp.js"></script>
+<script src="assets-js/19-tony-arms-crop.webp.js"></script>
+<script src="assets-js/20-tony-suit-crop.webp.js"></script>
 <script>(function(){var A=window.__ASSETS__;document.querySelectorAll('img[src^="asset:"],video[src^="asset:"]').forEach(function(e){e.src=A[e.getAttribute('src').slice(6)];});document.querySelectorAll('source[srcset^="asset:"]').forEach(function(e){e.srcset=A[e.getAttribute('srcset').slice(6)];});document.querySelectorAll('style').forEach(function(st){st.textContent=st.textContent.replace(/asset:([A-Za-z0-9_\/.\-]+)/g,function(m,k){return A[k]||m;});});})();</script></body>
 </html>
